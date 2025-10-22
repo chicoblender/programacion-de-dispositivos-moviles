@@ -1,0 +1,406 @@
+1.1.	INTRODUCCIÓN 
+El sector logístico constituye uno de los pilares fundamentales del comercio contemporáneo, al garantizar el flujo eficiente de mercancías y conectar de manera dinámica a productores, distribuidores y consumidores. En este ámbito, la gestión adecuada de encomiendas se convierte en un factor estratégico, dado que incide directamente en la calidad del servicio, la confiabilidad de las operaciones y la satisfacción del cliente.
+No obstante, numerosas pequeñas y medianas empresas (PyMEs) del rubro en Bolivia aún dependen de procesos manuales para registrar y administrar la información de sus operaciones. La utilización de formularios físicos, cálculos en papel y archivos no digitalizados genera múltiples limitaciones: lentitud en la atención, altos índices de error humano, dificultades en el control financiero y carencia de herramientas para la toma de decisiones basada en datos.
+La empresa Transportadora CTA S.R.L., dedicada a la recepción, almacenamiento y distribución de encomiendas, presenta este tipo de problemática. Sus procedimientos actuales como la elaboración de guías de recepción y envío, el cálculo de totales y el almacenamiento de registros— se realizan de manera manual, lo que ralentiza sus operaciones y afecta su competitividad en un mercado cada vez más demandante.
+En este contexto, la presente investigación plantea el diseño e implementación de un sistema de información para la gestión logística de encomiendas en la Transportadora CTA S.R.L.. El sistema tiene como propósito digitalizar los registros, automatizar los procesos críticos, centralizar la información en una base de datos segura y proveer herramientas de consulta y generación de reportes, contribuyendo así a optimizar la eficiencia operativa y la calidad del servicio.
+El resultado esperado es la transformación de un modelo de trabajo manual y reactivo hacia un esquema moderno, proactivo y basado en información confiable, que permita a la empresa no solo resolver sus limitaciones actuales, sino también proyectarse hacia un crecimiento escalable y sostenible en el sector logístico.
+El objetivo final es transformar una operación reactiva y propensa a errores en un proceso proactivo, eficiente y data-driven. Se espera que la implementación de esta solución no solo resuelva las deficiencias operativas inmediatas, sino que también siente las bases para un crecimiento escalable y sostenible de la empresa, elevando sus estándares de calidad y permitiéndole competir en un mercado cada vez más exigente y digitalizado.
+La empresa en la que se centra este proyecto es una PyME local con una trayectoria de más de 5 años en el mercado de la logística y transporte de cargas. Se ha consolidado como un actor confiable en la región, especializándose en la recepción, almacenamiento temporal y distribución de encomiendas y mercadería de diversos volúmenes y pesos. Su operación se sustenta en un modelo de negocio que prioriza el servicio personalizado y la flexibilidad para adaptarse a las necesidades de sus clientes, compuestos principalmente por comerciantes, importadores y empresas distribuidoras medianas.
+A lo largo de su historia, la empresa ha crecido de manera orgánica, basando su éxito en la relación directa con la clientela y la know-how acumulado de su personal. Sin embargo, su infraestructura tecnológica no ha evolucionado al mismo ritmo que su volumen de operaciones. La persistencia de procesos manuales para la gestión de la información —la piedra angular de su servicio— se ha convertido en la principal limitante para su escalabilidad, eficiencia y control financiero. Este proyecto de digitalización se plantea, por tanto, como un paso estratégico fundamental para modernizar sus operaciones core sin sacrificar los valores de confianza y servicio cercano que la caracterizan.
+1.1.1. DESCRIPCION DEL AVANCE
+Durante la etapa inicial del proyecto se ha avanzado en el análisis, diseño y planificación del sistema de información logística móvil para la empresa Transportadora CTA S.R.L..
+El objetivo del sistema es optimizar la gestión de encomiendas, el control de flotas y la trazabilidad en tiempo real, permitiendo digitalizar los procesos manuales actuales.
+Actualmente se ha realizado:
+El levantamiento de requerimientos funcionales y no funcionales.
+La definición de las historias de usuario y principales módulos del sistema.
+El diseño preliminar de la arquitectura basada en Flutter (frontend móvil) y un backend en ASP.NET Core con base de datos PostgreSQL.
+Se han definido los flujos para registro de guías, cálculo automático de tarifas, monitoreo GPS, y notificación al cliente.
+El avance representa la fase de análisis y modelado del sistema, preparando el entorno de desarrollo en Flutter y configurando la comunicación con el backend mediante API RESTful.
+
+
+1.1.1.1. Requisitos del sistema
+Requerimientos funcionales
+5.3 REQUERIMIENTOS FUNCIONALES
+Sistema Móvil para Gestión Logística de Encomiendas
+Funcionalidad	Descripción	Prioridad	Acciones Iniciadoras y Comportamiento Esperado	Requerimientos Funcionales
+Gestión de Usuarios	Permite al administrador crear, editar, eliminar y asignar roles a los usuarios del sistema	Alta	Acción: Administrador accede al módulo de usuarios y selecciona "Nuevo Usuario" 
+Comportamiento: El sistema presenta un formulario con campos (nombre, email, contraseña, rol). Al guardar, valida datos, encripta contraseña y almacena en BD. Muestra mensaje de confirmación.	RF1: El sistema permitirá registrar, editar y eliminar usuarios con roles de administrador, operador y repartidor 
+RF2: El sistema validará las credenciales de acceso mediante autenticación segura (correo/contraseña).
+Registro de Encomiendas	Permite al operador registrar nuevas encomiendas con todos los datos del remitente, destinatario y características de la carga	Alta	Acción: Operador selecciona "Nueva Encomienda" e ingresa datos del remitente, destinatario, peso, volumen y destino 
+Comportamiento: El sistema valida los campos obligatorios, calcula automáticamente la tarifa, genera un código único de seguimiento y un código QR. Almacena la información y muestra la guía digital para impresión.	RF3: El usuario podrá registrar nuevas encomiendas ingresando datos como remitente, destinatario, peso, volumen y destino. 
+ RF4: El sistema generará automáticamente una guía digital de recepción y envío con código QR o código único.
+Cálculo Automático de Tarifas	Calcula el costo de envío de forma automática según parámetros configurables (peso, distancia, tipo de carga)	Alta	Acción: Al ingresar peso, volumen y destino de una encomienda
+Comportamiento: El sistema consulta las tarifas configuradas en BD, aplica la fórmula: Tarifa Total = Tarifa Base + (Peso × Costo/kg) + (Distancia × Costo/km) + Factor Tipo. Muestra el desglose detallado del cálculo en tiempo real (< 1 segundo).	RF5: El sistema calculará de forma automática la tarifa de envío según peso, distancia y tipo de carga.
+Gestión de Flota y Asignación	Permite asignar encomiendas a vehículos específicos y visualizar la carga actual de cada unidad	Media	Acción: Administrador selecciona encomiendas pendientes y asigna a un vehículo disponible
+Comportamiento: El sistema valida la capacidad del vehículo, registra la asignación, cambia el estado de la encomienda a "Asignada" y notifica al repartidor correspondiente. Muestra el porcentaje de ocupación del vehículo.	RF6: El sistema mostrará en un mapa (Google Maps API) la ubicación de los vehículos en tiempo real .
+RF8: El sistema registrará el historial de ubicaciones y asociará las encomiendas con su vehículo correspondiente.
+Actualización de Estados de Entrega	Permite al repartidor actualizar el estado de las entregas desde su dispositivo móvil en tiempo real	Alta	Acción: Repartidor accede a la lista de encomiendas asignadas y selecciona una para actualizar su estado
+Comportamiento: El sistema presenta opciones de estado ("En ruta", "En punto de entrega", "Entregado", "No entregado"). Al seleccionar, registra timestamp, ubicación GPS actual, permite capturar firma digital (si aplica) y foto de evidencia. Sincroniza con servidor si hay conexión, o almacena localmente para sincronización posterior.	RF7: El repartidor podrá actualizar el estado de la entrega desde su dispositivo móvil ("En ruta", "Entregado", "Pendiente").
+Tracking GPS en Tiempo Real	Muestra en un mapa interactivo la ubicación actual de todos los vehículos de la flota con actualización continua	Alta	Acción: Usuario con permisos accede al módulo de "Rastreo en vivo"
+Comportamiento: El sistema carga Google Maps con marcadores para cada vehículo activo. Actualiza posiciones cada 10 segundos mediante polling o WebSocket. Permite hacer clic en cada marcador para ver detalles (conductor, encomiendas a bordo, última actualización). Muestra ruta seguida con línea de trazado.	RF6: El sistema mostrará en un mapa (Google Maps API) la ubicación de los vehículos en tiempo real.
+Sistema de Notificaciones Push	Envía notificaciones automáticas al cliente sobre cambios en el estado de su encomienda	Media	Acción: El sistema detecta un cambio de estado en una encomienda (trigger)
+ Comportamiento: Al cambiar estado, el sistema consulta el token FCM del cliente, construye el mensaje de notificación con título, cuerpo e información relevante, envía mediante Firebase Cloud Messaging. El cliente recibe la alerta push en su dispositivo. Registra la notificación en historial.	RF9: El sistema enviará notificaciones al cliente sobre el estado y ubicación de su encomienda (Firebase Cloud Messaging).
+Consulta de Estado por Código/QR	Permite al cliente consultar el estado actual de su encomienda mediante código o escaneo QR	Media	Acción: Cliente ingresa código de seguimiento o escanea QR desde la app/web
+Comportamiento: El sistema valida el código, consulta la encomienda en BD, presenta una línea de tiempo visual con todos los estados (Registrado → En tránsito → En reparto → Entregado), muestra ubicación aproximada actual si está en ruta, datos del destinatario y fecha estimada de entrega.	RF10: El cliente podrá consultar el estado de su envío mediante código o escaneo del QR.
+Generación de Reportes Gerenciales	Genera reportes estadísticos sobre entregas, ingresos, rutas y desempeño para la toma de decisiones	Media	Acción: Gerente accede al módulo de reportes, selecciona tipo de reporte, rango de fechas y filtros deseados
+Comportamiento: El sistema ejecuta queries optimizadas sobre la BD, calcula KPIs (entregas a tiempo, costo por km, ingresos por ruta, etc.), genera visualizaciones (gráficos de barras, líneas, tortas) y presenta el reporte en pantalla. Ofrece opciones de exportación en PDF o Excel.	RF11: El administrador podrá generar reportes sobre entregas, ingresos por ruta, tiempos promedio y desempeño de vehículos.
+Dashboard de KPIs	Presenta indicadores clave de desempeño en tiempo real en una vista unificada	Media	Acción: Usuario con permisos gerenciales accede al dashboard principal
+Comportamiento: El sistema carga automáticamente métricas actualizadas: total de entregas hoy, entregas pendientes, ingresos del día, vehículos activos, tasa de entregas exitosas, tiempo promedio de entrega. Presenta gráficos de tendencias y comparativas con períodos anteriores. Se actualiza automáticamente cada 30 segundos.	RF12: El sistema mostrará indicadores clave (KPI) en una vista de panel de control móvil o web.
+Historial de Operaciones	Permite consultar el historial completo de todas las operaciones realizadas en el sistema	Baja	Acción: Administrador accede al módulo de historial y aplica filtros (fecha, vehículo, repartidor, estado)
+ Comportamiento: El sistema consulta la BD con paginación eficiente, presenta una lista ordenada cronológicamente con todas las encomiendas que cumplen los filtros. Permite ver detalles completos de cada operación: línea de tiempo de estados, fotos de evidencia, firmas, ubicaciones GPS registradas, tiempos de tránsito. Opción de exportar resultados.	RF11: El administrador podrá generar reportes sobre entregas, ingresos por ruta, tiempos promedio y desempeño de vehículos.
+Gestión de Tarifas	Permite al administrador configurar y actualizar las tarifas base y factores de cálculo	Media	Acción: Administrador accede a configuración de tarifas y edita valores (tarifa base, costo/kg, costo/km, factores por tipo.
+Comportamiento: El sistema presenta un formulario con los parámetros configurables actuales. Al guardar cambios, valida que sean valores numéricos positivos, almacena en tabla de configuración con registro de auditoría (quién y cuándo modificó). Los nuevos cálculos aplican inmediatamente para encomiendas posteriores.	RF5: El sistema calculará de forma automática la tarifa de envío según peso, distancia y tipo de carga.
+Modo Offline para Repartidor	Permite al repartidor operar sin conexión a internet con sincronización posterior	Alta	Acción: Repartidor pierde conexión a internet mientras opera Comportamiento: El sistema detecta la pérdida de conexión, muestra indicador visual de "Modo Offline", almacena todas las actualizaciones (estados, ubicaciones, fotos) en base de datos local SQLite. Al recuperar conexión, sincroniza automáticamente todos los cambios pendientes con el servidor en orden cronológico. Muestra notificación de sincronización exitosa.	RF7: El repartidor podrá actualizar el estado de la entrega desde su dispositivo móvil ("En ruta", "Entregado", "Pendiente").
+
+Requerimientos no funcionales
+ID	Categoría	Tipo de Requisito	Prioridad	Descripción y Criterios de Cumplimiento
+RNF1	Plataforma y Compatibilidad	No Funcional	Alta	La aplicación deberá desarrollarse en Flutter/Dart compatible con Android 10 o superior
+Criterios de Cumplimiento:
+• Desarrollo con Flutter SDK versión 3.0 o superior
+• Compatibilidad verificada con Android 10, 11, 12, 13 y 14
+• Interfaz adaptable a diferentes tamaños de pantalla (desde 4.5" hasta 7")
+• Soporte para resoluciones desde 720p (HD) hasta 1440p (QHD+)
+• Pruebas en al menos 5 dispositivos Android diferentes
+• Compatibilidad con arquitecturas ARM32 y ARM64
+• Uso de Material Design 3 para consistencia visual
+• Publicación en formato APK y AAB (Android App Bundle)
+RNF2	Seguridad y Comunicación	No Funcional	Alta	La comunicación con el backend deberá ser segura utilizando HTTPS y autenticación JWT.
+Criterios de Cumplimiento:
+• Todas las peticiones HTTP/HTTPS mediante protocolo TLS 1.2 o superior
+• Certificado SSL/TLS válido instalado en el servidor
+• Implementación de JSON Web Tokens (JWT) para autenticación
+• Tokens JWT con tiempo de expiración de 24 horas máximo
+• Refresh tokens para renovación automática de sesión
+• Headers de seguridad configurados (CORS, Content-Security-Policy)
+• Validación de certificados en el cliente móvil
+• Almacenamiento seguro de tokens en dispositivo (Flutter Secure Storage)
+• Rate limiting en API para prevenir ataques de fuerza bruta
+RNF3	Rendimiento	No Funcional	Alta	El tiempo máximo de respuesta del sistema no deberá superar los 3 segundos por operación.
+ Criterios de Cumplimiento:
+• Consultas simples de datos: máximo 1 segundo
+• Operaciones de registro (encomiendas): máximo 2 segundos
+• Generación de reportes complejos: máximo 3 segundos
+• Carga inicial de la aplicación: máximo 5 segundos
+• Actualización de ubicación GPS en mapa: máximo 10 segundos
+• Sincronización de datos offline: máximo 5 segundos por registro
+• Optimización de queries SQL con índices apropiados
+• Uso de paginación para listas largas (20-50 items por página)
+• Implementación de caché local para reducir peticiones de red
+• Compresión de datos en transferencias (gzip)
+RNF4	Base de Datos	No Funcional	Alta	La base de datos se almacenará en PostgreSQL, garantizando integridad referencial.
+Criterios de Cumplimiento:
+• PostgreSQL versión 14 o superior instalado en servidor
+• Diseño normalizado hasta tercera forma normal (3FN) mínimo
+• Todas las relaciones con claves foráneas (FOREIGN KEY)
+• Restricciones de integridad referencial configuradas (CASCADE/RESTRICT/SET NULL)
+• Índices creados en columnas de búsqueda frecuente
+• Triggers para auditoría automática de cambios críticos
+• Transacciones ACID implementadas para operaciones críticas
+• Constraints para validación de datos a nivel de BD (CHECK, NOT NULL, UNIQUE)
+• Plan de respaldo automático diario (backup incremental)
+• Procedimientos almacenados para lógica compleja
+• Documentación del modelo de datos (diagrama ER)
+RNF5	Arquitectura del Sistema	No Funcional	Alta	El sistema deberá ser modular, escalable y mantenible, siguiendo la arquitectura en capas.
+Criterios de Cumplimiento:
+• Capa de Presentación: Interfaces Flutter con separación de widgets
+• Capa de Lógica de Negocio: Servicios y casos de uso independientes
+• Capa de Datos: Repositorios para acceso a BD y APIs
+• Implementación de patrón Repository para abstracción de datos
+• Separación clara de responsabilidades (Single Responsibility Principle)
+• Inyección de dependencias implementada (GetIt, Provider)
+• Código reutilizable mediante componentes y servicios compartidos
+• Estructura de carpetas organizada por features/módulos
+• Principios SOLID aplicados en el diseño
+• Documentación técnica de la arquitectura (diagramas C4)
+• Cobertura de pruebas unitarias > 70% del código crítico
+RNF6	Usabilidad	No Funcional	Media	La interfaz deberá ser intuitiva, responsiva y accesible para el personal operativo.
+Criterios de Cumplimiento:
+• Diseño basado en Material Design 3 para Android
+• Navegación clara con máximo 3 niveles de profundidad
+• Botones y áreas táctiles de mínimo 48x48 dp (density-independent pixels)
+• Contraste de colores accesible según estándares WCAG 2.1 nivel AA
+• Etiquetas descriptivas en español para todos los campos
+• Mensajes de error claros y accionables (qué pasó y cómo resolverlo)
+• Feedback visual inmediato para todas las acciones (< 0.5 segundos)
+• Indicadores de progreso para operaciones que toman tiempo
+• Confirmaciones para acciones destructivas (eliminar, cancelar)
+• Tiempo de aprendizaje menor a 2 horas para usuario promedio
+• Tooltips y ayuda contextual disponible
+• Diseño responsive que se adapta a orientación portrait/landscape
+RNF7	Geolocalización	No Funcional	Alta	La aplicación deberá manejar la ubicación GPS en segundo plano con bajo consumo de batería.
+ Criterios de Cumplimiento:
+• Actualización de ubicación cada 10-30 segundos (frecuencia adaptativa)
+• Consumo de batería menor al 5% por hora de uso activo
+• Precisión de ubicación entre 10-50 metros según condiciones
+• Funcionamiento en modo background/segundo plano
+• Uso de paquete geolocator para Flutter
+• Implementación de workmanager para tareas en background
+• Detección inteligente de movimiento vs estado estático
+• Pausar actualizaciones GPS cuando el vehículo está detenido
+• Uso de geofencing para optimizar consultas de ubicación
+• Solicitud y manejo correcto de permisos de ubicación (runtime permissions)
+• Almacenamiento local de ubicaciones cuando no hay conexión
+• Optimización mediante prioridad de precisión balanceada (BALANCED_POWER_ACCURACY)
+RNF8	Metodología de Desarrollo	No Funcional	Media	Se utilizarán metodologías ágiles (Scrum) para el desarrollo iterativo e incremental.
+Criterios de Cumplimiento:
+• Organización del trabajo en Sprints de 2 semanas
+• Daily Stand-up meetings de máximo 15 minutos
+• Sprint Planning al inicio de cada sprint para definir objetivos
+• Sprint Review al final de cada sprint para demostrar incrementos
+• Sprint Retrospective para mejora continua del proceso 
+• Product Backlog priorizado y actualizado constantemente
+• Entrega de incrementos funcionales y potencialmente desplegables
+• Uso de herramientas de gestión ágil (Trello, Jira, o GitHub Projects)
+• Definición clara de "Terminado" (Definition of Done) para cada historia
+• Roles definidos: Product Owner (Docente), Scrum Master y Development Team
+• Control de versiones con Git y flujo de trabajo GitFlow
+• Reuniones de refinamiento de backlog semanales
+• Estimación de historias mediante Planning Poker o similar
+
+1.1.2. HISTORIAS DE USUARIO
+HU-01 / 2024
+Campo	Descripción
+Número	HU-01 / 2024
+Nombre	Gestión de Usuarios
+Fecha	01 / 10 / 2024
+Prioridad	Alta
+Esfuerzo	8
+Dependencia	Ninguna (Base del sistema)
+Como	Administrador
+Quiero	Registrar y gestionar usuarios para asignar permisos y roles específicos
+Para	Controlar el acceso al sistema y garantizar que cada usuario tenga permisos adecuados según su función
+Criterios de aceptación	- Permite crear usuarios con datos: nombre, email, contraseña y rol.
+- Valida que el email sea único en el sistema.
+- Encripta contraseñas con algoritmo seguro (bcrypt).
+- Permite editar información de usuarios existentes.
+- Permite eliminar usuarios (eliminación lógica).
+- Los roles restringen correctamente el acceso a módulos.
+- Registra auditoría de cambios en usuarios.
+Responsable de Desarrollo: Cristian Tantani Aguilar
+HU-02 / 2024
+Campo	Descripción
+Número	HU-02 / 2024
+Nombre	Registro de Encomiendas
+Fecha	02 / 10 / 2024
+Prioridad	Alta
+Esfuerzo	13
+Dependencia	HU-01 (Gestión de Usuarios)
+Como	Operador
+Quiero	Registrar encomiendas con datos completos del remitente, destinatario y carga
+Para	Agilizar la atención al cliente y mantener un registro digital organizado
+Criterios de aceptación	- Permite ingresar datos del remitente (nombre, teléfono, dirección).
+- Permite ingresar datos del destinatario (nombre, teléfono, dirección).
+- Captura características de la carga (peso, volumen, tipo).
+- Genera automáticamente un código único de seguimiento.
+- Genera una guía digital con código QR.
+- Almacena la información correctamente en base de datos.
+- Valida campos obligatorios antes de guardar.
+- Permite imprimir la guía generada.
+Responsable de Desarrollo: Saul Escobar Serrano
+HU-03 / 2024
+Campo	Descripción
+Número	HU-03 / 2024
+Nombre	Cálculo Automático de Tarifas
+Fecha	02 / 10 / 2024
+Prioridad	Alta
+Esfuerzo	8
+Dependencia	HU-02 (Registro de Encomiendas)
+Como	Sistema
+Quiero	Calcular automáticamente la tarifa de envío según peso, distancia y tipo de carga
+Para	Garantizar precios consistentes y eliminar errores de cálculo manual
+Criterios de aceptación	- Calcula tarifa basándose en peso de la encomienda (kg).
+- Considera la distancia al destino (km).
+- Aplica factor según tipo de carga (normal, frágil, perecedera).
+- Muestra desglose detallado del cálculo (base + peso + distancia + tipo).
+- El cálculo se realiza en tiempo real (< 1 segundo).
+- No presenta errores en cálculos matemáticos.
+- Permite consultar tarifas configuradas en el sistema.
+Responsable de Desarrollo: Cristian Tantani Aguilar
+HU-04 / 2024
+Campo	Descripción
+Número	HU-04 / 2024
+Nombre	Actualización de Estado de Entregas
+Fecha	02 / 10 / 2024
+Prioridad	Alta
+Esfuerzo	13
+Dependencia	HU-02 (Registro de Encomiendas)
+Como	Repartidor
+Quiero	Actualizar el estado de las entregas desde mi dispositivo móvil
+Para	Mantener informados a los clientes y al panel administrativo sobre el progreso de las entregas
+Criterios de aceptación	- Permite seleccionar encomiendas asignadas al repartidor.
+- Ofrece opciones de estado: "En ruta", "En punto de entrega", "Entregado", "No entregado".
+- Registra timestamp exacto del cambio de estado.
+- Captura ubicación GPS automáticamente al actualizar.
+- Permite capturar firma digital del receptor (para "Entregado").
+- Permite tomar foto de evidencia.
+- Funciona en modo offline con sincronización posterior.
+- Los cambios se reflejan inmediatamente en el panel del administrador.
+Responsable de Desarrollo: Carlos Daniel Flores Paucara
+
+HU-05 / 2024
+Campo	Descripción
+Número	HU-05 / 2024
+Nombre	Sistema de Notificaciones Push
+Fecha	02 / 10 / 2024
+Prioridad	Media
+Esfuerzo	8
+Dependencia	HU-04 (Actualización de Estados)
+Como	Cliente
+Quiero	Recibir notificaciones automáticas sobre el estado de mi encomienda
+Para	Estar informado en tiempo real del progreso de mi envío sin necesidad de consultar manualmente
+Criterios de aceptación	- Envía notificación push al cambiar el estado de la encomienda.
+- La notificación llega en menos de 30 segundos después del cambio.
+- Incluye información clara: código de seguimiento, nuevo estado, mensaje descriptivo.
+- Permite hacer clic para ver detalles completos.
+- Mantiene historial de notificaciones recibidas.
+- El cliente puede activar/desactivar notificaciones desde configuración.
+- Funciona mediante Firebase Cloud Messaging (FCM).
+Responsable de Desarrollo: Saul Escobar Serrano
+
+
+HU-06 / 2024
+Campo	Descripción
+Número	HU-06 / 2024
+Nombre	Reportes Gerenciales
+Fecha	02 / 10 / 2024
+Prioridad	Media
+Esfuerzo	13
+Dependencia	HU-02 (Registro de Encomiendas), HU-04 (Estados de Entrega)
+Como	Gerente
+Quiero	Visualizar reportes sobre rutas, entregas e ingresos
+Para	Tomar decisiones estratégicas basadas en datos reales de las operaciones
+Criterios de aceptación	- Genera reporte de entregas por período (diario, semanal, mensual).
+- Muestra ingresos totales y desglosados por ruta.
+- Presenta tiempos promedio de entrega.
+- Muestra desempeño de vehículos (km recorridos, entregas realizadas).
+- Incluye gráficos visuales (barras, líneas, tortas).
+- Permite filtrar por fecha, ruta, vehículo o repartidor.
+- Los reportes se generan correctamente sin errores.
+- Permite exportar en PDF o Excel.
+Responsable de Desarrollo: Cristian Tantani Aguilar
+
+
+HU-07 / 2024
+Campo	Descripción
+Número	HU-07 / 2024
+Nombre	Tracking GPS en Tiempo Real
+Fecha	03 / 10 / 2024
+Prioridad	Alta
+Esfuerzo	13
+Dependencia	HU-01 (Gestión de Usuarios)
+Como	Sistema
+Quiero	Mostrar la ubicación GPS de los vehículos en tiempo real en un mapa
+Para	Permitir el monitoreo continuo de la flota y la ubicación de las encomiendas
+Criterios de aceptación	- Integra Google Maps API correctamente.
+- Muestra marcadores para cada vehículo activo en el mapa.
+- Actualiza posiciones cada 10 segundos máximo.
+- Permite hacer clic en marcadores para ver detalles (conductor, encomiendas).
+- Muestra ruta seguida con línea de trazado.
+- Funciona sin lag o congelamiento.
+- Registra historial de ubicaciones en base de datos.
+- Permite filtrar por vehículo específico.
+Responsable de Desarrollo: Carlos Daniel Flores Paucara
+
+
+HU-08 / 2024
+Campo	Descripción
+Número	HU-08 / 2024
+Nombre	Historial de Entregas
+Fecha	03 / 10 / 2024
+Prioridad	Media
+Esfuerzo	8
+Dependencia	HU-04 (Actualización de Estados)
+Como	Administrador
+Quiero	Consultar el historial completo de entregas
+Para	Verificar el desempeño del personal y auditar operaciones realizadas
+Criterios de aceptación	- Permite buscar por código de encomienda.
+- Permite filtrar por rango de fechas.
+- Permite filtrar por vehículo o repartidor.
+- Muestra lista paginada de entregas (20-50 por página).
+- Presenta línea de tiempo completa de cada entrega.
+- Muestra fotos de evidencia y firmas digitales.
+- Los registros se muestran correctamente por fecha y vehículo.
+- Permite exportar resultados de búsqueda.
+Responsable de Desarrollo: Cristian Tantani Aguilar
+
+DIFICULTADES Y SOLUCIONES IMPLEMENTADAS
+Dificultad	Estrategia de Solución
+Integración GPS en Flutter	Uso de geolocator + workmanager para tareas en segundo plano con optimización de batería
+Comunicación Flutter - Backend	Habilitación de CORS policy y validación de headers mediante Postman
+Persistencia offline	SQLite para almacenamiento local + sincronización diferida
+Manejo de estados	Implementación de Provider/Riverpod para gestión limpia y escalable
+Seguridad y autenticación	JWT con autenticación por roles y expiración de sesiones
+UI responsiva	Widgets adaptativos y pruebas en múltiples resoluciones
+
+1.1.2.1. DIFICULTADES ENCONTRADAS Y ESTRATEGIAS DE SOLUCIÓN
+Dificultad	Descripción	Estrategia de solución
+Integración de GPS en Flutter	Al implementar la obtención de ubicación en segundo plano, se detectaron restricciones del sistema operativo Android.	Se utilizó el paquete geolocator combinado con workmanager para tareas en segundo plano, optimizando consumo de batería.
+Comunicación Flutter – Backend (ASP.NET Core)	Problemas de CORS y formato JSON en la comunicación con la API.	Se habilitó CORS policy en el backend y se validaron los headers mediante Postman antes de integrarlos a Flutter.
+Persistencia de datos offline	Los repartidores a veces trabajan sin conexión.	Se implementó almacenamiento local con SQLite y sincronización diferida al reconectarse.
+Manejo de estados en Flutter	Dificultades para mantener consistencia de datos en diferentes pantallas.	Se implementó provider y posteriormente Riverpod para una gestión de estado más limpia y escalable.
+Validación de usuarios y seguridad	Se requería un sistema de autenticación robusto.	Se integró JWT (JSON Web Token) con autenticación por roles y expiración de sesiones.
+Diseño de UI responsiva	La app debía funcionar en distintos tamaños de pantalla.	Se aplicaron widgets adaptativos y pruebas en emuladores con resoluciones variadas.
+
+1.2.	ANTECEDENTES 
+1.2.1.	ANTECEDENTES DEL TEMA 
+La gestión de encomiendas ha evolucionado paralelamente a los desarrollos tecnológicos de las últimas décadas. Inicialmente, el proceso dependía exclusivamente de libros de registro y documentación física, un método con limitaciones evidentes en velocidad, precisión y capacidad de análisis. La revolución informática de los años 80 y 90 introdujo las primeras bases de datos digitales y software de escritorio, aunque estos solían ser costosos y requerían infraestructura especializada, quedando principalmente al alcance de grandes corporaciones.
+El punto de inflexión llegó con la masificación de internet y el modelo de Software como Servicio (SaaS) en la década del 2010. Esta democratización tecnológica permitió que soluciones robustas de gestión logística, antes inaccesibles, estuvieran disponibles para las PyMEs a un costo operativo mensual. La tendencia actual se enfoca en la integración de sistemas (APIs), la movilidad (aplicaciones para dispositivos móviles), el análisis de big data para la optimización de rutas y la inteligencia artificial para la predicción de demandas y la detección automatizada de discrepancias.
+A nivel internacional, estudios de la CEPAL (2019) han cuantificado la adopción dispar de estas tecnologías, mientras que investigaciones en el Journal of Logistics Management (2021) han demostrado empíricamente el impacto positivo de la digitalización en la reducción de errores y el incremento de la eficiencia. A nivel nacional, diagnósticos realizados por la Asociación Boliviana de Logística (ASOBOL, 2022) confirman que, a pesar de los beneficios evidentes, una porción significativa del sector, especialmente las PyMEs, sigue operando con sistemas híbridos (planillas electrónicas) o completamente manuales, indicando un campo fértil para la innovación y el desarrollo de soluciones adaptadas a este contexto específico.
+1.2.2.	ANTECEDENTES DE LA INSTITUCIÓN
+La empresa en la que se centra este proyecto es una PyME local con una trayectoria de más de 5 años en el mercado de la logística y transporte de cargas. Se ha consolidado como un actor confiable en la región, especializándose en la recepción, almacenamiento temporal y distribución de encomiendas y mercadería de diversos volúmenes y pesos. Su operación se sustenta en un modelo de negocio que prioriza el servicio personalizado y la flexibilidad para adaptarse a las necesidades de sus clientes, compuestos principalmente por comerciantes, importadores y empresas distribuidoras medianas.
+A lo largo de su historia, la empresa ha crecido de manera orgánica, basando su éxito en la relación directa con la clientela y la know-how acumulado de su personal. Sin embargo, su infraestructura tecnológica no ha evolucionado al mismo ritmo que su volumen de operaciones. La persistencia de procesos manuales para la gestión de la información la piedra angular de su servicio se ha convertido en la principal limitante para su escalabilidad, eficiencia y control financiero. Este proyecto de digitalización se plantea, por tanto, como un paso estratégico fundamental para modernizar sus operaciones core sin sacrificar los valores de confianza y servicio cercano que la caracterizan.
+1.2.3.	ANTECEDENTES DE TRABAJOS A FINES
+Aliaga, Álvaro Ángel (2022) desarrolló el proyecto “Aplicación de la logística de transporte en la Empresa de Transporte Pesado Tempest Truck”, cuyo objetivo fue optimizar los procesos de gestión logística para reducir costos operativos y aumentar los ingresos a través de una mejor planificación. El estudio identificó que la empresa carecía de herramientas de control de gastos, análisis de problemas y planificación de mantenimiento, lo que generaba demoras en las entregas, incumplimientos contractuales y altos costos por mantenimientos correctivos. Para abordar esta problemática, se realizó un diagnóstico de los procesos operativos y administrativos, detectando puntos críticos de control en la logística de transporte. Entre las soluciones propuestas se incluyó la estructuración de costos operativos, planificación de gastos de mantenimiento, instalación de sistemas GPS para monitoreo vehicular y la mejora de procedimientos administrativos mediante personal calificado. Este proyecto evidencia la importancia de implementar soluciones tecnológicas y de gestión estratégica en empresas del sector transporte para optimizar recursos, mejorar la toma de decisiones y fortalecer la competitividad.
+Apaza Yujra, Javier Wilber (2018) desarrolló el proyecto “Logística en el Transporte Nacional e Internacional de Carga Especial (con Sobrepeso y Sobredimensionada) – Ingeniería de Transportes R.L. Ltda.”, que analiza la trayectoria y gestión de una de las principales empresas bolivianas en el sector de transporte especializado. Ingeniería de Transportes R.L. Ltda., fundada en 1991, se consolidó como líder en el transporte de cargas especiales, participando en proyectos estratégicos para sectores petroleros, mineros, eléctricos y cementeros, tanto a nivel nacional como internacional. La empresa implementó sistemas de gestión certificados como OHSAS 18001:2007 y ISO 9001:2008, fortaleciendo sus procesos de seguridad, salud ocupacional y calidad. Además, cuenta con infraestructura propia, representaciones en todo el país y presencia internacional, ofreciendo servicios integrales de logística, desde estudios de factibilidad y rutas, hasta gestión de trámites, mantenimiento y monitoreo constante de operaciones. Este antecedente evidencia la importancia de la planificación estratégica, la certificación de procesos y el uso de tecnología para consolidar servicios logísticos especializados, demostrando cómo una adecuada gestión de transporte contribuye al desarrollo de proyectos de gran impacto económico y social en Bolivia.
+2.1. PROBLEMA DE INVESTIGACIÓN
+2.1.1. PLANTEAMIENTO DEL PROBLEMA
+La Transportadora CTA S.R.L. enfrenta una problemática operativa que se traduce directamente en la reducción de su competitividad y de sus ingresos, limitando su potencial de crecimiento. El problema central radica en la dependencia de procesos logísticos manuales y la ausencia de tecnología de información para el control y la trazabilidad.
+Esta situación genera una cadena de consecuencias críticas:
+Altos Costos Operativos por Ineficiencia y Error: La realización manual de tareas como el registro de guías, el cálculo de tarifas y la búsqueda de documentos incrementa los tiempos de gestión y eleva el riesgo de errores humanos en la facturación y el registro de carga, lo que se traduce en pérdidas financieras directas y un uso ineficiente de los recursos de la empresa.
+Incumplimiento de Estándares de Servicio y Pérdida de Clientes: La deficiente planificación de carga y rutas debido a la falta de información en tiempo real provoca retrasos y subutilización/sobrecarga de los vehículos. Además, la ausencia de un sistema de trazabilidad (GPS) impide informar al cliente sobre la ubicación exacta de su encomienda, generando incertidumbre e insatisfacción, lo que afecta la confianza y provoca la pérdida de clientes ante competidores con servicios digitalizados.
+Dificultad en la Gestión Estratégica y Reducción de Ingresos: La carencia de un repositorio digital consolidado impide a la gerencia obtener indicadores clave de desempeño sobre la rentabilidad por ruta o el volumen de negocio. Sin información confiable para la toma de decisiones estratégicas, la empresa no puede ajustar precios, optimizar fletes ni expandir sus servicios, lo que se traduce en la reducción o estancamiento de los ingresos potenciales.
+2.1.2. FORMULACIÓN DEL PROBLEMA
+¿Puede la implementación de un Sistema de Información Logística Integral (que incorpore trazabilidad en tiempo real y control de flotas con GPS) en la Transportadora CTA S.R.L. mejorar significativamente la eficiencia operativa, reducir costos por error y elevar la calidad del servicio al cliente?
+2.2. DETERMINACIÓN DE OBJETIVO
+2.2.1. OBJETIVO GENERAL
+Optimizar la gestión logística y elevar la calidad del servicio al cliente mediante la implementación de un Sistema de Información Integral que permita la trazabilidad en tiempo real, el control de flotas con GPS y la automatización de los procesos operativos en la Transportadora CTA S.R.L.
+2.2.2. OBJETIVOS ESPECÍFICOS
+1.	Analizar y Modelar los Procesos de Gestión Logística Actuales:
+Meta: Realizar un diagnóstico exhaustivo de los procedimientos manuales de recepción, tarifación, despacho y control de la flota, para establecer la arquitectura de datos y los requisitos funcionales que permitan la digitalización de estos procesos.
+2.	Establecer un Modelo de Gestión de Carga y Tarifación Automatizado:
+Meta: Elaborar y configurar dentro del sistema el modelo de datos y la lógica de negocio necesaria para la automatización de la Guía de Recepción y el cálculo preciso de tarifas y comisiones, eliminando el error humano.
+3.	Crear un Plan de Gestión de Flota y Trazabilidad en Tiempo Real:
+Meta: Diseñar y conectar la funcionalidad de extracción de datos GPS para la flota vehicular, permitiendo asociar la ubicación con la carga transportada y optimizar la planificación de despacho en función de la capacidad real de los vehículos.
+4.	Definir los Procedimientos de Control de Entrega y Comunicación con el Cliente:
+Meta: Elaborar y configurar los protocolos de gestión móvil para el repartidor (actualización de estado y georreferenciación de la entrega), y establecer los mecanismos de comunicación automatizada (mensajería) para garantizar la trazabilidad y la notificación oportuna al cliente.
+5.	Proveer un Marco de Información para la Toma de Decisiones Gerenciales:
+Meta: Implementar las herramientas de consulta y elaborar reportes gerenciales (KPIs) sobre el desempeño logístico y la rentabilidad, permitiendo a la gerencia analizar el impacto de la gestión automatizada.
+6.	Validar y Formalizar los Nuevos Procedimientos Operacionales:
+Meta: Realizar la validación técnica del sistema mediante pruebas de viabilidad y elaborar los manuales y planes de capacitación necesarios para formalizar la adopción de los nuevos procesos de gestión digital en la empresa.
+3.1. JUSTIFICACIÓN
+El presente proyecto de grado se justifica desde una perspectiva técnica, social y económica, al proponer una solución integral a los desafíos que enfrenta la Transportadora CTA S.R.L. y, por extensión, al contribuir al desarrollo de la gestión logística en el contexto local.
+
+3.1.1. JUSTIFICACIÓN TÉCNICA
+La solución propuesta es viable desde el punto de vista tecnológico y de gestión al integrar componentes de alta complejidad. El proyecto se justifica en:
+Viabilidad de Integración de Sistemas: Demostrar la capacidad de la Arquitectura en Capas para integrar fuentes de datos externas (como el rastreo GPS de la flota) en el sistema central, un desafío técnico avanzado que va más allá de una simple aplicación de escritorio.
+Adopción de Metodologías Modernas: La aplicación de una Metodología Ágil y el uso de frameworks de vanguardia (ASP.NET Core, React.js, PostgreSQL) aseguran la escalabilidad, modularidad y mantenibilidad del producto final, sentando un precedente técnico para PyMEs locales que deseen digitalizarse.
+Soporte a la Movilidad: La justificación incluye la viabilidad de diseñar y construir una interfaz móvil/web funcional (para el repartidor), resolviendo la necesidad práctica de gestionar las entregas in situ.
+3.1.2. JUSTIFICACIÓN SOCIAL
+Esta justificación se centra en el valor que el proyecto aporta a los clientes, los empleados y el entorno de negocio local:
+Elevación de la Calidad del Servicio: La implementación de la trazabilidad en tiempo real y el sistema de notificaciones automatizadas (mensajería) resuelve el problema de la incertidumbre del cliente. Esto eleva el estándar de servicio de la empresa a niveles de transparencia y eficiencia demandados por el mercado, fidelizando a los clientes.
+Mejora del Ambiente Laboral: La digitalización reduce la carga operativa y el estrés del personal al eliminar tareas manuales y repetitivas (búsqueda de guías, cálculos). Esto permite a los empleados centrarse en tareas de mayor valor y mejora directamente las condiciones de trabajo.
+Impulso a la Competitividad Local: Al dotar a una PyME local de una solución tecnológica avanzada que compite con la de grandes operadores, el proyecto contribuye a la inclusión digital y fortalece el sector de transporte regional, fomentando el desarrollo económico a través de la innovación.
+3.1.3. JUSTIFICACIÓN ECONÓMICA
+Esta justificación evalúa el impacto financiero directo y la optimización de recursos que la implementación del sistema generará:
+Reducción de Costos Operativos y Errores: La automatización de la tarifación y el registro eliminará la dependencia de formularios impresos y reducirá las pérdidas financieras derivadas de errores humanos en los cálculos y la facturación.
+Optimización del Uso de Recursos: El control de flotas con GPS permitirá a la gerencia monitorear y optimizar las distancias de recorrido, lo que se traduce en una reducción significativa en los costos de combustible y mantenimiento vehicular.
+Fundamento para la Inversión: El sistema generará información gerencial confiable (KPIs) sobre la rentabilidad por ruta y el volumen de negocio. Esta capacidad de análisis estratégico asegurará que la inversión tecnológica tenga un retorno de inversión (ROI) positivo y facilite la toma de decisiones para la expansión y fijación de precios competitivos.
+
+
+
+Credenciales de prueba:
+Admin: admin@cta.com / admin123
+Operador: operador@cta.com / oper123
+Repartidor: repartidor@cta.com / rep123
+
+hecha un vistaso al pryecto y verifica que no haya errores ni incongruencias ni cosas duplicadas, errores de compatibilidad, soluciona todo en base al Documento.txt y que funcione correctamente, quiero que funcione toda la interfaz, no es nesesario por el momento cosas con la base de datos o cosas complicadas pero si quiero que se vean todas las opciones, osea la navegacion, ten en cuenta que varias cosas ya estan desarrolladas
